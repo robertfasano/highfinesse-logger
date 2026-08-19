@@ -1,0 +1,3 @@
+pylablib
+influxdb-client
+pyyaml

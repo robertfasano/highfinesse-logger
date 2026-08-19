@@ -1,0 +1,43 @@
+# config.yaml -- wavemeter + InfluxDB configuration for main.py
+#
+# Run with:
+#
+#   python main.py --once --dry-run
+#   python main.py -v
+#
+# main.py defaults to reading ./config.yaml, so no --config flag is needed
+# for the usual case.
+
+# -- InfluxDB ----------------------------------------------------------------
+# url and org are intentionally not set here -- they come from the
+# INFLUX_URL / INFLUX_ORG environment variables (falls back to
+# http://localhost:8086 / yblab if those aren't set). Set them in your shell
+# profile or systemd unit rather than committing them here.
+influx:
+  bucket: lab
+  # token: ""            # falls back to INFLUX_TOKEN env var if omitted
+  measurement: wavemeter # Influx measurement name
+
+# -- polling -------------------------------------------------------------
+polling:
+  interval: 1.0   # seconds between sweeps (ignored with --once)
+
+# -- HighFinesse wavemeter ---------------------------------------------------
+# 'version' is the wavemeter "ID" -- it selects which installed WLM server
+# to attach to (see pylablib.devices.HighFinesse.WLM). Leave unset if only
+# one wavemeter server is installed.
+#
+# 'dll_path' points at wlmData.dll, shipped with the wavemeter control
+# software (typically under the WLM software install directory, or
+# C:/Windows/System32 for a 32-bit install). Leave unset to let pylablib
+# search the standard locations.
+#
+# 'channels' lists the switcher channels (1-8) to poll each sweep. A
+# channel is only read -- and only logged -- if it is also enabled in the
+# wavemeter's own switcher configuration (checked live via
+# is_switcher_channel_enabled), so this list can safely include channels
+# that are sometimes turned off in the WLM software.
+wavemeter:
+  version: 8463
+  dll_path: C:/Windows/System32/wlmdata.dll
+  channels: [1, 2, 3, 4, 5, 6, 7, 8]
